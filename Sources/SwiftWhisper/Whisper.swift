@@ -99,6 +99,14 @@ public class Whisper {
     private func cleanupCallbacks() {
         guard let unmanagedSelf = unmanagedSelf else { return }
 
+        // ✅ Disable callbacks before releasing to prevent any late fires
+        params.new_segment_callback = nil
+        params.progress_callback = nil
+        params.encoder_begin_callback = nil
+        params.new_segment_callback_user_data = nil
+        params.encoder_begin_callback_user_data = nil
+        params.progress_callback_user_data = nil
+
         unmanagedSelf.release()
         self.unmanagedSelf = nil
     }
@@ -106,17 +114,14 @@ public class Whisper {
     public func transcribe(audioFrames: [Float], completionHandler: @escaping (Result<[Segment], Error>) -> Void) {
         prepareCallbacks()
 
-        let wrappedCompletionHandler: (Result<[Segment], Error>) -> Void = { result in
-            self.cleanupCallbacks()
-            completionHandler(result)
-        }
-
         guard !inProgress else {
-            wrappedCompletionHandler(.failure(WhisperError.instanceBusy))
+            cleanupCallbacks()
+            completionHandler(.failure(WhisperError.instanceBusy))
             return
         }
         guard audioFrames.count > 0 else {
-            wrappedCompletionHandler(.failure(WhisperError.invalidFrames))
+            cleanupCallbacks()
+            completionHandler(.failure(WhisperError.invalidFrames))
             return
         }
 
@@ -147,24 +152,34 @@ public class Whisper {
 
             if let cancelCallback = self.cancelCallback {
                 DispatchQueue.main.async {
-                    // Should cancel callback be called after delegate and completionHandler?
+                    // Clear cancellation state BEFORE calling the callback
+                    // so new transcriptions started in the callback don't see stale state
+                    self.cancelCallback = nil
+                    self.frameCount = nil
+                    self.inProgress = false
+
                     cancelCallback()
 
                     let error = WhisperError.cancelled
 
                     self.delegate?.whisper(self, didErrorWith: error)
-                    wrappedCompletionHandler(.failure(error))
+                    completionHandler(.failure(error))
+
+                    // ✅ SAFE: Cleanup after all callbacks and completion handlers
+                    self.cleanupCallbacks()
                 }
             } else {
                 DispatchQueue.main.async {
                     self.delegate?.whisper(self, didCompleteWithSegments: segments)
-                    wrappedCompletionHandler(.success(segments))
+                    completionHandler(.success(segments))
+
+                    // ✅ SAFE: Cleanup after all callbacks and completion handlers
+                    self.cleanupCallbacks()
+                    self.frameCount = nil
+                    self.cancelCallback = nil
+                    self.inProgress = false
                 }
             }
-
-            self.frameCount = nil
-            self.cancelCallback = nil
-            self.inProgress = false
         }
     }
 
