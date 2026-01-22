@@ -1,0 +1,111 @@
+Building for debugging...
+[0/3] Write sources
+[1/3] Write swift-version--2A2C2CE82E0D52A1.txt
+[3/5] Emitting module WhisperTests
+[4/5] Compiling WhisperTests LargeModelIntegrationTests.swift
+[4/6] Write Objects.LinkFileList
+[5/6] Linking SwiftWhisperPackageTests
+Build complete! (1.47s)
+Test Suite 'Selected tests' started at 2026-01-21 17:13:26.122.
+Test Suite 'SwiftWhisperPackageTests.xctest' started at 2026-01-21 17:13:26.123.
+Test Suite 'LargeModelIntegrationTests' started at 2026-01-21 17:13:26.123.
+Test Case '-[WhisperTests.LargeModelIntegrationTests testTranscribeWholeSegment]' started.
+whisper_init_from_file_no_state: loading model from '/Users/amraboelela/develop/swift/SwiftWhisper/Tests/Models/ggml-large-v2-q5_0.bin'
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 1280
+whisper_model_load: n_audio_head  = 20
+whisper_model_load: n_audio_layer = 32
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 1280
+whisper_model_load: n_text_head   = 20
+whisper_model_load: n_text_layer  = 32
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 8
+whisper_model_load: qntvr         = 1
+whisper_model_load: type          = 5
+whisper_model_load: mem required  = 1639.00 MB (+   71.00 MB per decoder)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: model ctx     = 1030.68 MB
+whisper_model_load: model size    = 1030.06 MB
+whisper_init_state: kv self size  =   70.00 MB
+whisper_init_state: kv cross size =  234.38 MB
+whisper_init_state: loading Core ML model from '/Users/amraboelela/develop/swift/SwiftWhisper/Tests/Models/ggml-large-v2-encoder.mlmodelc'
+whisper_init_state: first run on a device may take a while ...
+whisper_init_state: failed to load Core ML model from '/Users/amraboelela/develop/swift/SwiftWhisper/Tests/Models/ggml-large-v2-encoder.mlmodelc'
+whisper_full_with_state: auto-detected language: tr (p = 0.974329)
+whisper_full_with_state: progress =   5%
+whisper_full_with_state: progress =  10%
+whisper_full_with_state: progress =  15%
+whisper_full_with_state: progress =  20%
+whisper_full_with_state: progress =  25%
+whisper_full_with_state: progress =  30%
+whisper_full_with_state: progress =  35%
+whisper_full_with_state: progress =  40%
+whisper_full_with_state: progress =  45%
+whisper_full_with_state: progress =  50%
+whisper_full_with_state: progress =  55%
+whisper_full_with_state: progress =  60%
+whisper_full_with_state: progress =  65%
+whisper_full_with_state: progress =  70%
+whisper_full_with_state: progress =  75%
+whisper_full_with_state: progress =  80%
+whisper_full_with_state: progress =  85%
+whisper_full_with_state: progress =  90%
+Test Case '-[WhisperTests.LargeModelIntegrationTests testTranscribeWholeSegment]' passed (232.178 seconds).
+Test Suite 'LargeModelIntegrationTests' passed at 2026-01-21 17:17:18.301.
+	 Executed 1 test, with 0 failures (0 unexpected) in 232.178 (232.178) seconds
+Test Suite 'SwiftWhisperPackageTests.xctest' passed at 2026-01-21 17:17:18.301.
+	 Executed 1 test, with 0 failures (0 unexpected) in 232.178 (232.178) seconds
+Test Suite 'Selected tests' passed at 2026-01-21 17:17:18.301.
+	 Executed 1 test, with 0 failures (0 unexpected) in 232.178 (232.179) seconds
+Downloading Whisper large-v2 model (~1GB)...
+This may take several minutes...
+Downloaded 1030 MB
+✅ Model downloaded to /Users/amraboelela/develop/swift/SwiftWhisper/Tests/Models/ggml-large-v2-q5_0.bin
+
+========== AUDIO INFO ==========
+Duration: 8.48 seconds
+Expected Turkish: Kuraklık yüzünden yeterince ot bitmiyor. Biz de boyayı sulandırmak zorunda kaldık. Canlı başla uğraşıyoruz ama anca bu kadar oluyor.
+Expected English: The grass is not enough because of the drought. We had to water the paint. We are dealing with Canabas, but that's all.
+================================
+
+Loading audio file: /Users/amraboelela/develop/swift/SwiftWhisper/Tests/05-speech.wav
+Original format: 16000.0Hz, 1 channels
+Loaded 135649 PCM samples (~8.48 seconds)
+Initializing Whisper with large model...
+Starting transcription...
+
+========== TRANSCRIPTION RESULT ==========
+Number of segments: 3
+
+Full text:
+ Kuraklık yüzünden yeterince ot bitmiyor. Biz de boyayı sunandırmak zorunda kaldık. Canla başla uğraşıyoruz ama anca bu kadar oluyor.
+
+=========================================
+
+Segments with timestamps:
+[0.00s - 2.00s]  Kuraklık yüzünden yeterince ot bitmiyor.
+[2.00s - 5.00s]  Biz de boyayı sunandırmak zorunda kaldık.
+[5.00s - 8.00s]  Canla başla uğraşıyoruz ama anca bu kadar oluyor.
+
+========== ACCURACY ANALYSIS ==========
+Expected (Turkish): Kuraklık yüzünden yeterince ot bitmiyor. Biz de boyayı sulandırmak zorunda kaldık. Canlı başla uğraşıyoruz ama anca bu kadar oluyor.
+Generated (Whisper):  Kuraklık yüzünden yeterince ot bitmiyor. Biz de boyayı sunandırmak zorunda kaldık. Canla başla uğraşıyoruz ama anca bu kadar oluyor.
+
+Normalized comparison:
+  Expected:  kuraklık yüzünden yeterince ot bitmiyor biz de boyayı sulandırmak zorunda kaldık canlı başla uğraşıyoruz ama anca bu kadar oluyor
+  Generated: kuraklık yüzünden yeterince ot bitmiyor biz de boyayı sunandırmak zorunda kaldık canla başla uğraşıyoruz ama anca bu kadar oluyor
+
+Metrics:
+  Correct characters: 127/129
+  Edit distance: 2
+  Accuracy: 98.45%
+=======================================
+
+✅ SUCCESS: Accuracy (98.45%) is above 90% threshold!
+◇ Test run started.
+↳ Testing Library Version: 124
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
